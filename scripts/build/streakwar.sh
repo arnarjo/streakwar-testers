@@ -15,7 +15,8 @@ export EXPO_PUBLIC_ALPHA_BUILD=true EXPO_PUBLIC_FACEBOOK_LOGIN_ENABLED=true EXPO
 
 npm ci
 CI=1 npx expo prebuild --platform android --no-install
-(cd android && ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --build-cache)
+# No release lint: on the runner it ran out of Metaspace, and a test APK does not need it.
+(cd android && ./gradlew assembleRelease -x lintVitalAnalyzeRelease -PreactNativeArchitectures=x86_64 --build-cache)
 
 BUNDLE=$(mktemp)
 unzip -p "$APK" assets/index.android.bundle > "$BUNDLE"
